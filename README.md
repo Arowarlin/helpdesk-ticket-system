@@ -16,14 +16,8 @@ administrative dashboard.
 > Screenshots come from the seeded demo environment in this repository. The
 > workflow, SLA states and metrics shown are produced by the real application.
 
-<!--
-CI badges: after publishing, replace YOUR_GITHUB_USERNAME below with the
-repository owner. They are intentionally not enabled in this template so no
-badge claims a status that has not run yet.
-
-[![Backend CI](https://github.com/YOUR_GITHUB_USERNAME/helpdesk-ticket-system/actions/workflows/backend.yml/badge.svg)](https://github.com/YOUR_GITHUB_USERNAME/helpdesk-ticket-system/actions/workflows/backend.yml)
-[![Frontend CI](https://github.com/YOUR_GITHUB_USERNAME/helpdesk-ticket-system/actions/workflows/frontend.yml/badge.svg)](https://github.com/YOUR_GITHUB_USERNAME/helpdesk-ticket-system/actions/workflows/frontend.yml)
--->
+[![Backend CI](https://github.com/Arowarlin/helpdesk-ticket-system/actions/workflows/backend.yml/badge.svg)](https://github.com/Arowarlin/helpdesk-ticket-system/actions/workflows/backend.yml)
+[![Frontend CI](https://github.com/Arowarlin/helpdesk-ticket-system/actions/workflows/frontend.yml/badge.svg)](https://github.com/Arowarlin/helpdesk-ticket-system/actions/workflows/frontend.yml)
 
 ## Table of contents
 
@@ -145,7 +139,7 @@ PHP extensions: `mbstring`, `openssl`, `pdo`, `pdo_mysql` (or `pdo_sqlite`),
 ### 1. Clone the repository
 
 ```bash
-git clone <your-repository-url> helpdesk-ticket-system
+git clone https://github.com/Arowarlin/helpdesk-ticket-system.git
 cd helpdesk-ticket-system
 ```
 
@@ -362,8 +356,8 @@ Local verification for this snapshot:
 | `npm run build` | Production bundle generated |
 
 GitHub Actions runs the backend and frontend workflows on every pull request
-and on pushes to `main`. CI status badges are intentionally added only after
-the repository is published, so no unverified status is displayed here.
+and on pushes to `main`. The badges at the top of this README report the latest
+workflow run for this repository.
 
 ## Project structure
 
