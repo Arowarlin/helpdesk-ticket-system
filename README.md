@@ -353,7 +353,7 @@ Local verification for this snapshot:
 
 | Check | Result |
 | --- | --- |
-| `php artisan test` | 60 tests, 233 assertions passing |
+| `php artisan test` | 63 tests, 240 assertions passing |
 | `vendor/bin/pint --test` | Passing |
 | OpenAPI lint (`@redocly/cli`) | Valid OpenAPI 3.0 |
 | `npm test` | 7 tests passing |
