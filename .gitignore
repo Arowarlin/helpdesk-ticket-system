@@ -1,0 +1,56 @@
+# Environment files — never commit real credentials
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+!**/.env.example
+
+# PHP dependencies
+/vendor/
+**/vendor/
+
+# Node dependencies and caches
+node_modules/
+**/node_modules/
+.npm/
+.pnpm-store/
+
+# Build output and caches
+frontend/dist/
+backend/public/build/
+backend/public/hot
+frontend/.vite/
+frontend/coverage/
+coverage/
+
+# Databases and dumps
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+*.sql.gz
+
+# Logs and runtime state
+*.log
+backend/storage/*.key
+backend/storage/pail/
+
+# Test and tool caches
+.phpunit.result.cache
+.phpunit.cache/
+backend/.phpunit.cache/
+frontend/node_modules/.tmp/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.swp
+
+# Personal and temporary files
+*.bak
+*.tmp
+*.orig
