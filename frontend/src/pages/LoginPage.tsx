@@ -24,6 +24,12 @@ const demoAccounts = [
   { label: 'Requester', email: 'requester@helpdesk.test' },
 ]
 
+const showDemoAccounts = import.meta.env.VITE_SHOW_DEMO_ACCOUNTS !== 'false'
+const allowDemoAdmin = import.meta.env.VITE_DEMO_ALLOW_ADMIN !== 'false'
+const visibleDemoAccounts = demoAccounts.filter(
+  (account) => allowDemoAdmin || account.label !== 'Administrator',
+)
+
 interface LocationState {
   from?: string
 }
@@ -121,29 +127,32 @@ export function LoginPage() {
           </Link>
         </p>
 
-        <div className="mt-8 rounded-xl border border-slate-200 bg-slate-50 p-4">
-          <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
-            Seeded demo accounts
-          </p>
-          <p className="mt-1 text-xs text-slate-500">
-            Available after running the demo seeder. Password: <code className="font-mono">Password123!</code>
-          </p>
-          <div className="mt-3 flex flex-wrap gap-2">
-            {demoAccounts.map((account) => (
-              <button
-                key={account.email}
-                type="button"
-                onClick={() => {
-                  setValue('email', account.email, { shouldValidate: true })
-                  setValue('password', 'Password123!', { shouldValidate: true })
-                }}
-                className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-600 shadow-sm transition hover:border-indigo-200 hover:text-indigo-700"
-              >
-                {account.label}
-              </button>
-            ))}
+        {showDemoAccounts ? (
+          <div className="mt-8 rounded-xl border border-slate-200 bg-slate-50 p-4">
+            <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+              Seeded demo accounts
+            </p>
+            <p className="mt-1 text-xs text-slate-500">
+              Available after running the demo seeder. Password:{' '}
+              <code className="font-mono">Password123!</code>
+            </p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {visibleDemoAccounts.map((account) => (
+                <button
+                  key={account.email}
+                  type="button"
+                  onClick={() => {
+                    setValue('email', account.email, { shouldValidate: true })
+                    setValue('password', 'Password123!', { shouldValidate: true })
+                  }}
+                  className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-600 shadow-sm transition hover:border-indigo-200 hover:text-indigo-700"
+                >
+                  {account.label}
+                </button>
+              ))}
+            </div>
           </div>
-        </div>
+        ) : null}
       </div>
     </AuthShell>
   )

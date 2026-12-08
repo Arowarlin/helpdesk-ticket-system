@@ -69,6 +69,16 @@ administrative dashboard.
 - **Accessible, responsive UI** — keyboard-friendly forms, responsive tables and
   a mobile navigation drawer.
 
+## Demo, Docker and security
+
+- **Demo guide:** [docs/DEMO.md](docs/DEMO.md) — fictional accounts, script and limitations.
+- **Deployment guide:** [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) — hosting options, environment variables and production checklist.
+- **Security audit:** [docs/SECURITY_AUDIT.md](docs/SECURITY_AUDIT.md) — findings, token storage trade-offs and P0 remediation.
+- **E2E tests:** [docs/E2E.md](docs/E2E.md) — Playwright flows and CI.
+- **Docker Compose:** `docker compose up --build` after setting `APP_KEY` in `.env` (see `.env.docker.example`). Docker was not available on the audit host, so this path is prepared but not executed there.
+
+> **Public demo warning:** set `VITE_DEMO_ALLOW_ADMIN=false` and a unique `DEMO_SEED_PASSWORD`. Do not expose the seeded administrator account on a public demo.
+
 ## Screenshots
 
 | Dashboard | Tickets |
@@ -354,8 +364,19 @@ Local verification for this snapshot:
 | `npm run lint` | No warnings or errors |
 | `npm run typecheck` | Passing |
 | `npm run build` | Production bundle generated |
+| `npm run test:e2e` | 5 Playwright tests passing (Chromium) |
 
-GitHub Actions runs the backend and frontend workflows on every pull request
+End-to-end tests (start the API and Vite dev server automatically):
+
+```bash
+cd frontend
+npm run test:e2e
+```
+
+The E2E suite uses a disposable SQLite database at `backend/database/e2e.sqlite`
+and fictional demo data. See [docs/E2E.md](docs/E2E.md).
+
+GitHub Actions runs the backend, frontend and E2E workflows on every pull request
 and on pushes to `main`. The badges at the top of this README report the latest
 workflow run for this repository.
 
