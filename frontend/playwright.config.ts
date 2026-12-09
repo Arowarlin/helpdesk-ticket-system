@@ -51,6 +51,7 @@ export default defineConfig({
       env: {
         ...process.env,
         VITE_API_URL: 'http://localhost:8000/api/v1',
+        VITE_DEMO_ALLOW_ADMIN: 'true',
       },
       url: 'http://localhost:5173',
       reuseExistingServer: false,

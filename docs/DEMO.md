@@ -14,6 +14,8 @@ Created by `DemoDataSeeder` when `APP_ENV` is not `production`:
 | Support agent | `agent@helpdesk.test` | `Password123!` |
 | Requester | `requester@helpdesk.test` | `Password123!` |
 
+> The administrator demo button is **hidden by default**. Set `VITE_DEMO_ALLOW_ADMIN=true` only for local development. For a public demo, keep it false and use only the agent/requester buttons.
+
 **For a public demo, change these passwords** via `DEMO_SEED_PASSWORD` and document them only in the private demo handout.
 
 ---

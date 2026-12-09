@@ -63,7 +63,7 @@ Nothing was deployed or made public during this audit.
 
 **Evidence:** `DemoDataSeeder` creates `admin@helpdesk.test`; LoginPage exposes a one-click admin login.  
 **Risk:** a public visitor can delete tickets, deactivate users, or change SLA policies.  
-**Mitigation added:** `VITE_DEMO_ALLOW_ADMIN=false` hides the administrator demo button. For a public demo, expose only **agent** and **requester** accounts, or use a read-only admin.  
+**Mitigation added:** the administrator demo button is hidden unless `VITE_DEMO_ALLOW_ADMIN=true`; the default is false. For a public demo, expose only **agent** and **requester** accounts, or use a read-only admin.  
 **Recommended:** reset the demo database on a schedule; keep admin credentials private; do not seed production.
 
 ### S-03 — Default demo password (Medium)

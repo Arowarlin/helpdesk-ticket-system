@@ -25,7 +25,7 @@ const demoAccounts = [
 ]
 
 const showDemoAccounts = import.meta.env.VITE_SHOW_DEMO_ACCOUNTS !== 'false'
-const allowDemoAdmin = import.meta.env.VITE_DEMO_ALLOW_ADMIN !== 'false'
+const allowDemoAdmin = import.meta.env.VITE_DEMO_ALLOW_ADMIN === 'true'
 const visibleDemoAccounts = demoAccounts.filter(
   (account) => allowDemoAdmin || account.label !== 'Administrator',
 )

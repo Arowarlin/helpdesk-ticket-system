@@ -77,7 +77,7 @@ administrative dashboard.
 - **E2E tests:** [docs/E2E.md](docs/E2E.md) — Playwright flows and CI.
 - **Docker Compose:** `docker compose up --build` after setting `APP_KEY` in `.env` (see `.env.docker.example`). Docker was not available on the audit host, so this path is prepared but not executed there.
 
-> **Public demo warning:** set `VITE_DEMO_ALLOW_ADMIN=false` and a unique `DEMO_SEED_PASSWORD`. Do not expose the seeded administrator account on a public demo.
+> **Public demo warning:** the administrator demo button is hidden unless `VITE_DEMO_ALLOW_ADMIN=true`. Keep it false for any public demo, and use a unique `DEMO_SEED_PASSWORD`. Do not expose the seeded administrator account.
 
 ## Screenshots
 
