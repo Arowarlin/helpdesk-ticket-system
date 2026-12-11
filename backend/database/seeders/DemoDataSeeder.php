@@ -22,7 +22,9 @@ class DemoDataSeeder extends Seeder
      */
     public function run(): void
     {
-        if (app()->isProduction()) {
+        $demoFresh = filter_var(env('DEMO_FRESH', false), FILTER_VALIDATE_BOOL);
+
+        if (app()->isProduction() && ! $demoFresh) {
             $this->command?->warn('DemoDataSeeder skipped: demo accounts are disabled in production.');
 
             return;
