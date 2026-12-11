@@ -1,4 +1,4 @@
-# Render Blueprint — Helpdesk demo (AIE, APR-005)
+﻿# Render Blueprint â€” Helpdesk demo (AIE, APR-005)
 # Docs: https://render.com/docs/blueprint-spec
 #
 # The API runs the repository Dockerfile (PHP 8.2 + pdo_pgsql) and the static
@@ -22,6 +22,8 @@ services:
         value: "false"
       - key: APP_KEY
         generateValue: true
+      - key: APP_URL
+        value: "https://helpdesk-api-57rw.onrender.com"
       - key: LOG_CHANNEL
         value: stderr
       - key: LOG_LEVEL
@@ -72,7 +74,7 @@ services:
     staticPublishPath: dist
     envVars:
       - key: VITE_API_URL
-        value: "https://helpdesk-api.onrender.com/api/v1"
+        value: "https://helpdesk-api-57rw.onrender.com/api/v1"
 
 databases:
   - name: helpdesk-db
