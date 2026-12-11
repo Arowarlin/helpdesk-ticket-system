@@ -57,7 +57,7 @@ services:
       - key: DEMO_SEED_PASSWORD
         value: "Password123!"
       - key: CORS_ALLOWED_ORIGINS
-        value: "https://helpdesk-web.onrender.com,https://arowarlin.github.io"
+        value: "https://helpdesk-web-hcnv.onrender.com,https://arowarlin.github.io"
       - key: SESSION_DRIVER
         value: database
       - key: CACHE_STORE
