@@ -14,9 +14,8 @@ RUN composer install --no-dev --no-interaction --prefer-dist --no-progress --opt
 
 COPY . .
 
-RUN cp .env.example .env \
-    && php artisan package:discover --ansi \
-    && chown -R www-data:www-data storage bootstrap/cache
+RUN chown -R www-data:www-data storage bootstrap/cache \
+    && php artisan package:discover --ansi
 
 COPY docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
 RUN chmod +x /usr/local/bin/docker-entrypoint.sh
