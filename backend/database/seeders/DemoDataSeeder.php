@@ -30,7 +30,11 @@ class DemoDataSeeder extends Seeder
             return;
         }
 
-        fake()->seed(20261207);
+        // Faker is a dev dependency; the production image installs --no-dev.
+        // Seeding only uses it to make the sample data reproducible.
+        if (class_exists(\Faker\Generator::class)) {
+            fake()->seed(20261207);
+        }
 
         $password = (string) config('demo.password', 'Password123!');
 
